@@ -1,3 +1,4 @@
+import { kanal } from './sketsa.js'
 import { robot } from './robot.js'
 import { wajahAwal } from './ekspresi.js'
 
@@ -58,6 +59,11 @@ export class Penyimpan {
           daftar(b.sudut, 3, 3) &&
             b.sudut.every((n, i) => angka(n, ...robot.batas[i])),
           'Sudut di luar jangkauan Mr Great.',
+        )
+        periksa(
+          b.kaki === undefined ||
+            (daftar(b.kaki, 8, 8) && b.kaki.every((n) => angka(n, 0, 180))),
+          'Sudut delapan servo harus berupa bilangan bulat 0–180°.',
         )
         periksa(
           angka(b.durasi, 1, 60000) &&
@@ -178,6 +184,7 @@ export class Penyimpan {
       .map((g) => ({
         nama: g.name,
         bingkai: g.frames.map((b) => ({
+          kaki: kanal.map((k) => b.angles[k] ?? 90),
           sudut: peta.map((k, i) => {
             const [a, z] = robot.batas[i]
             return k === '-'
@@ -186,9 +193,31 @@ export class Penyimpan {
           }),
           durasi: Math.max(1, b.delay_ms),
           wajah: b.face || 'Netral',
-          modus: { once: 'sekali', pingpong: 'balik' }[b.face_mode] || 'ulang',
+          modus:
+            { once: 'sekali', pingpong: 'balik', boomerang: 'balik' }[
+              b.face_mode
+            ] || 'ulang',
         })),
       }))
     return this.periksa(p)
   }
+}
+export function proyekKaki() {
+  const proyek = proyekBaru()
+  proyek.nama = 'Uji delapan servo'
+  proyek.gerakan = [
+    {
+      nama: 'Gerak bergantian',
+      bingkai: Array.from({ length: 3 }, (_, i) => ({
+        sudut: [...robot.diam],
+        kaki: Array.from(
+          { length: 8 },
+          (_, j) => 90 + (i === 1 ? (j % 2 ? 5 : -5) : 0),
+        ),
+        durasi: 900,
+        wajah: 'Netral',
+      })),
+    },
+  ]
+  return proyek
 }

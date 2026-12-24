@@ -10,18 +10,27 @@ import zipfile
 
 folder = Path("rilis")
 halaman = folder / "Robot-Studio.html"
-versi = "1.0.0"
+versi = "1.1.0"
 peluncur = folder / "peluncur_windows.go"
 shutil.copy("alat/peluncur_windows.go", peluncur)
 subprocess.run(["go", "build", "-trimpath", "-ldflags=-s -w -H=windowsgui",
                 "-o", "Robot-Studio.exe", peluncur.name], cwd=folder, check=True,
                env={**os.environ, "GOOS": "windows", "GOARCH": "amd64", "CGO_ENABLED": "0"})
 
+contoh = folder / "Robot-Studio-Arduino.zip"
+with zipfile.ZipFile(contoh,"w",zipfile.ZIP_DEFLATED) as tujuan:
+    for jalur in Path("arduino").glob("*/*.ino"):
+        tujuan.write(jalur)
+    for nama in ["LICENSE","NOTICE","dokumentasi/arduino.md","dokumentasi/delapan.png","dokumentasi/perangkat.md","dokumentasi/proyek.png","dokumentasi/ekspor.png","dokumentasi/wajah.md","dokumentasi/wajah.png"]:
+        tujuan.write(nama)
+
 arsip = folder / f"Robot-Studio-v{versi}-windows-x64.zip"
 with zipfile.ZipFile(arsip, "w", zipfile.ZIP_DEFLATED) as tujuan:
     tujuan.write(folder / "Robot-Studio.exe", "Robot-Studio.exe")
     for nama in ["LICENSE", "NOTICE", "README.md"]:
         tujuan.write(nama)
+    for jalur in Path("arduino").glob("*/*.ino"):
+        tujuan.write(jalur)
     for jalur in Path("dokumentasi").glob("*"):
         if jalur.is_file():
             tujuan.write(jalur)
@@ -74,5 +83,5 @@ with debian.open("wb") as berkas:
         if len(data) % 2:
             berkas.write(b"\n")
 with (folder / "SHA256SUMS.txt").open("w", encoding="utf8", newline="\n") as daftar:
-    for jalur in [halaman, folder / "Robot-Studio.exe", arsip, debian]:
+    for jalur in [halaman, folder / "Robot-Studio.exe", arsip, debian, contoh, Path("arduino/MrGreat/MrGreat.ino"), Path("arduino/DelapanServo/DelapanServo.ino")]:
         daftar.write(hashlib.sha256(jalur.read_bytes()).hexdigest()+"  "+jalur.name+"\n")

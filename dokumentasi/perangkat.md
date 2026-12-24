@@ -10,11 +10,11 @@ Aplikasi menyimpan sesi terakhir di penyimpanan lokal peramban. Riwayat proyek m
 
 Format proyek berupa JSON versi 1. Setiap proyek berisi nama, kode robot, pengaturan tampilan, gerakan dan wajah. Satu bingkai gerak memuat tiga sudut logis, durasi dalam milidetik, nama wajah dan modus animasi opsional. Satu gambar OLED disimpan dalam 2.048 angka heksadesimal. Aplikasi menerima berkas hingga 32 MB, 500 gerakan, 10.000 bingkai per gerakan, 512 wajah dan enam bingkai per wajah.
 
-## Membaca proyek Sesame
+## Membaca proyek .sesproj
 
 Gunakan **Buka proyek** dan pilih .sesproj. Masukkan tiga kanal yang dipisahkan koma dalam urutan kepala, lengan kanan dan lengan kiri. R1 sampai R4 dan L1 sampai L4 adalah kanal sumber. Tanda minus memakai sudut diam. Contoh `-,R1,L1` mempertahankan kepala di tengah dan memetakan dua kanal ke lengan.
 
-Konversi menskalakan sudut 0–180° secara linear ke rentang sendi tujuan. Nama, durasi dan ekspresi khusus yang tersimpan dalam berkas ikut dibaca. Ekspresi bawaan yang hanya dirujuk namanya perlu dipilih ulang jika tidak tersedia. Kanal lain, setelan papan dan geometri Sesame tidak dipindahkan. Simpan hasil sebagai proyek baru. Berkas asal tetap utuh.
+Konversi menskalakan sudut 0–180° secara linear ke rentang sendi tujuan. Nama, durasi dan ekspresi khusus yang tersimpan dalam berkas ikut dibaca. Ekspresi bawaan yang hanya dirujuk namanya perlu dipilih ulang jika tidak tersedia. Kedelapan sudut asli tetap tersimpan di panel **Delapan servo**. Pemetaan tiga kanal hanya berlaku untuk pratinjau Mr Great. Geometri dan setelan papan asal tidak diimpor. Simpan hasil sebagai proyek baru. Berkas asal tetap utuh.
 
 ## Susunan Mr Great
 
@@ -30,10 +30,11 @@ Urutan tersebut mengikuti struktur ServoStep pada perangkat tegar v1.1. Perintah
 
 ![Pilihan dan pratinjau kode untuk pengendali Mr Great](ekspor.png)
 
-Pilih **Ekspor**, periksa kode, lalu salin atau unduh tajuk.
+Pilih **Ekspor**, periksa kode, lalu salin atau unduh tajuk atau sketsa.
 
 | Pilihan | Isi dan pemakaian |
 | --- | --- |
+| [Arduino .ino](arduino.md) | Sketsa mandiri berisi gerakan aktif, pin servo, ekspresi dan pengendali OLED. Pilih profil tiga atau delapan servo. |
 | Mr Great v1.1 | langkah-studio.h memuat larik langkah_studio bertipe ServoController::ServoStep dan jumlah_studio. Ini hanya data gerakan. |
 | C / Arduino | gerakan.h atau semua-gerakan.h memuat fungsi untuk gerakan aktif atau semua gerakan proyek. Sediakan fungsi penerima dengan parameter kepala, kanan, kiri, durasi, wajah dan modus. |
 | OLED | face-bitmaps.h memuat makro FACE_LIST serta larik PROGMEM. Lihat [petunjuk pelukis](wajah.md) untuk menyunting berkas yang ada. |

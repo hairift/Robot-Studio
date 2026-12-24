@@ -1,10 +1,11 @@
 {
   "name": "robot-studio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Penyunting gerak dan ekspresi koleksi robot",
   "scripts": {
     "test": "node --test pengujian/*.test.js",
     "dev": "vite",
+    "contoh": "node alat/contoh.js",
     "build": "vite build",
     "portabel": "npm run build && node alat/portabel.js",
     "paket": "npm run portabel && python alat/paket.py",

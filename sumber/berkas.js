@@ -1,3 +1,4 @@
+import { papan, buatSketsa } from './sketsa.js'
 import { RiwayatProyek } from './pusat.js'
 import { Penyimpan, proyekBaru } from './proyek.js'
 import { buatTajuk } from './tajuk.js'
@@ -60,7 +61,7 @@ export function buka(studio) {
       let peta
       if (/\.sesproj$/i.test(berkas.name)) {
         const pilihan = prompt(
-          'Pilih kanal Sesame untuk kepala, tangan kanan, tangan kiri. Pisahkan dengan koma. Gunakan tanda - untuk posisi diam. Sudut akan diskalakan ke batas Mr Great.',
+          'Pilih kanal pratinjau untuk kepala, tangan kanan, tangan kiri. Pisahkan dengan koma. Gunakan tanda - untuk posisi diam. Sudut akan diskalakan ke batas Mr Great.',
           '-,R1,L1',
         )
         if (!pilihan) return
@@ -133,22 +134,62 @@ export function ekspor(studio) {
     <option>Mr Great v1.1 · Gerakan aktif</option>
     <option>C / Arduino · Gerakan aktif</option>
     <option>C / Arduino · Semua gerakan proyek</option>
-    <option>OLED · Semua ekspresi</option></select>
+    <option>OLED · Semua ekspresi</option>
+    ${Object.entries(papan)
+      .map(
+        ([kode, profil]) =>
+          `<option value="${kode}">Arduino .ino · ${profil.nama}</option>`,
+      )
+      .join('')}</select>
+    <section class="pin-sketsa" hidden>
+      <label>GPIO servo<input aria-label="GPIO servo"></label>
+      <label>SDA, SCL<input aria-label="GPIO layar"></label>
+      <p></p>
+    </section>
     <textarea readonly aria-label="Pratinjau kode" spellcheck="false"></textarea>
     <footer><button>Salin kode</button><button>Unduh .h</button></footer>`
   document.body.append(panel)
   const pilih = panel.querySelector('select'),
     isi = panel.querySelector('textarea')
   const [salin, simpan] = panel.querySelectorAll('footer button')
+  const bagian = panel.querySelector('.pin-sketsa')
+  const [servo, layar] = bagian.querySelectorAll('input')
+  const nomor = (masukan) =>
+    masukan.value
+      .split(',')
+      .map((n) => (/^\d+$/.test(n.trim()) ? Number(n) : NaN))
   pilih.onchange = () => {
+    const profil = papan[pilih.value]
+    bagian.hidden = !profil
+    if (profil) {
+      servo.value = profil.pin.join(', ')
+      layar.value = profil.layar.join(', ')
+      bagian.querySelector('p').textContent =
+        profil.pin.length === 3
+          ? 'Kepala, kanan, kiri · Gerakan aktif · G untuk mulai, X untuk lepas.'
+          : 'R1, R2, L1, L2, R4, R3, L3, L4 · Atur setiap bingkai di Delapan servo. Sudut kosong memakai 90°.'
+    }
+    simpan.textContent = profil ? 'Unduh .ino' : 'Unduh .h'
+    perbarui()
+  }
+  bagian.oninput = perbarui
+  function perbarui() {
     salin.textContent = 'Salin kode'
     try {
-      isi.value = [
-        () => kodePengendali(studio.gerak),
-        () => kodeGerak([studio.gerak]),
-        () => kodeGerak(studio.proyek.gerakan),
-        () => buatTajuk(studio.proyek.wajah),
-      ][pilih.selectedIndex]()
+      isi.value = papan[pilih.value]
+        ? buatSketsa(
+            studio.gerak,
+            studio.proyek.wajah,
+            pilih.value,
+            nomor(servo),
+            nomor(layar),
+          )
+        : [
+            () => kodePengendali(studio.gerak),
+            () => kodeGerak([studio.gerak]),
+            () => kodeGerak(studio.proyek.gerakan),
+            () => buatTajuk(studio.proyek.wajah),
+          ][pilih.selectedIndex]()
       salin.disabled = simpan.disabled = false
     } catch (galat) {
       isi.value = galat.message
@@ -166,9 +207,16 @@ export function ekspor(studio) {
   }
   simpan.onclick = () =>
     unduh(
-      ['langkah-studio.h', 'gerakan.h', 'semua-gerakan.h', 'face-bitmaps.h'][
-        pilih.selectedIndex
-      ],
+      papan[pilih.value]
+        ? pilih.value === 'utama'
+          ? 'MrGreat.ino'
+          : 'DelapanServo.ino'
+        : [
+            'langkah-studio.h',
+            'gerakan.h',
+            'semua-gerakan.h',
+            'face-bitmaps.h',
+          ][pilih.selectedIndex],
       isi.value,
     )
   panel.onclose = () => panel.remove()

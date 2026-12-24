@@ -20,6 +20,7 @@ Pengujian antarmuka memakai Edge terpasang. Untuk Chrome, atur variabel lingkung
 | --- | --- |
 | utama.js, dokumen.js | Studio mengoordinasikan mode, waktu dan pintasan. Dokumen mengatur pilihan, pose serta riwayat perubahan. |
 | proyek.js, pusat.js, berkas.js | Penyimpan memeriksa dan mengemas data. RiwayatProyek menangani salinan lokal. Operasi unduhan dan ekspor terpisah dari kelas dokumen. |
+| sketsa.js | Peta GPIO, pemadatan gambar per halaman OLED dan pembuatan sketsa tiga atau delapan servo. |
 | robot.js, gerak.json, gerakan.js | Profil robot, data langkah, dan pembuatan gerak bawaan. |
 | panggung.js, panel-panggung.js, simulasi.js | Panggung merender model dengan Three.js. PanelPanggung menangani kendali visual. Simulasi menghitung gerak benda tegar dengan cannon-es. |
 | panel.js, linimasa.js, panduan.js, elemen.js | Panel pustaka dan pose, penggaris, kurva, bantuan dan komponen umum. |
@@ -44,11 +45,15 @@ Pengambil gerak membaca konstanta serta urutan SEQ dan MOVE v1.1. Nama Indonesia
 ## Menambahkan robot
 
 1. Tambah profil di koleksi pada robot.js. Tentukan kode tetap, nama, model, nama sendi, batas, posisi diam dan pin.
-2. Sediakan model GLB terpisah dan definisi poros. Sesuaikan pemilih profil berdasarkan kode proyek. Rilis pertama memilih Mr Great secara tetap.
+2. Sediakan model GLB terpisah dan definisi poros. Sesuaikan pemilih profil berdasarkan kode proyek. Model pratinjau memilih Mr Great secara tetap.
 3. Untuk jumlah sendi berbeda, ubah validasi proyek, aturan cermin, jalur kurva, pengarah sendi, letak OLED dan model simulasi. Buat penghasil kode yang sesuai dengan perangkat tujuan.
 4. Sertakan model baru dalam alat/portabel.js, tambahkan pengujian untuk data lama dan baru, lalu periksa paket luring sebelum rilis.
 
 Menambahkan satu entri koleksi saja belum cukup untuk menggerakkan rakitan baru.
+
+## Sketsa Arduino
+
+Jalankan `npm run contoh` untuk membuat ulang kedua sketsa dari data contoh. Pengujian membandingkan isi sketsa dengan keluaran generator. Lihat [panduan kompilasi](arduino.md).
 
 ## Pemeriksaan rilis
 

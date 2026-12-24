@@ -1,5 +1,6 @@
 import { cari, aman, lambang, tombol, batasi } from './elemen.js'
 import { bawaan } from './gerakan.js'
+import { kanal } from './sketsa.js'
 import { robot } from './robot.js'
 
 const gambarGerak = (nama) => {
@@ -92,6 +93,12 @@ export class Panel {
             <option value="balik">Bolak-balik</option>
           </select>
         </div>
+        <details id="kaki">
+          <summary>Delapan servo</summary>
+          <p>Sudut khusus ekspor .ino. Model Mr Great tetap menggunakan tiga servo.</p>
+          <div>${kanal.map((nama, i) => `<label>${nama}<input type="number" aria-label="Sudut ${nama}" min="0" max="180" data-kaki="${i}">°</label>`).join('')}</div>
+          <button type="button">Netralkan pilihan</button>
+        </details>
       </div>`
     robot.sendi.forEach((_, i) => {
       const geser = cari('#geser-' + i)
@@ -101,11 +108,30 @@ export class Panel {
       geser.onchange = () => studio.aturSudut(i, +geser.value, true)
       angka.onchange = () => studio.aturSudut(i, +angka.value, true)
     })
+    cari('#kaki').ontoggle = (e) => {
+      if (e.target.open) e.target.scrollIntoView({ block: 'nearest' })
+    }
+    cari('#kaki button').onclick = () =>
+      studio.ubahPilihan((b) => (b.kaki = Array(8).fill(90)))
+    cari('#kaki').onchange = (e) => {
+      const masukan = e.target
+      const i = Number(masukan.dataset.kaki)
+      const nilai =
+        masukan.value === '' ? 90 : batasi(Math.round(+masukan.value), 0, 180)
+      studio.ubahPilihan((b) => {
+        b.kaki ??= Array(8).fill(90)
+        b.kaki[i] = nilai
+      })
+    }
     cari('#cermin').onchange = (e) => (studio.cermin = e.target.checked)
     cari('#durasi').onchange = (e) =>
-      studio.ubahPilihan((b) => (b.durasi = batasi(Math.round(+e.target.value), 1, 60000)))
-    cari('#ekspresi').onchange = (e) => studio.ubahPilihan((b) => (b.wajah = e.target.value))
-    cari('#modus').onchange = (e) => studio.ubahPilihan((b) => (b.modus = e.target.value))
+      studio.ubahPilihan(
+        (b) => (b.durasi = batasi(Math.round(+e.target.value), 1, 60000)),
+      )
+    cari('#ekspresi').onchange = (e) =>
+      studio.ubahPilihan((b) => (b.wajah = e.target.value))
+    cari('#modus').onchange = (e) =>
+      studio.ubahPilihan((b) => (b.modus = e.target.value))
   }
 
   daftar() {
@@ -129,8 +155,8 @@ export class Panel {
         : `<h3>${nama} <span>${jumlah}</span>${tetap ? lambang('LockKeyhole', 13) : ''}</h3>${baris}`
     }
     cari('#daftar-gerak').innerHTML =
-      bagian('Proyek saya', s.proyek.gerakan, false) + bagian('Bawaan', bawaan, true) ||
-      '<p>Gerakan tidak ditemukan.</p>'
+      bagian('Proyek saya', s.proyek.gerakan, false) +
+        bagian('Bawaan', bawaan, true) || '<p>Gerakan tidak ditemukan.</p>'
     for (const aksi of ['hapusGerak', 'gantiNama'])
       cari(`[data-aksi="${aksi}"]`).disabled = s.terkunci
   }
@@ -146,12 +172,21 @@ export class Panel {
         : 'Bingkai ' + String(s.indeks + 1).padStart(2, '0')
     cari('#buka-kunci').hidden = !s.terkunci
     cari('#pose')
-      .querySelectorAll('input, select, .aksi-pose button:not([data-aksi="salinPose"])')
+      .querySelectorAll(
+        'input, select, .aksi-pose button:not([data-aksi="salinPose"])',
+      )
       .forEach((e) => (e.disabled = s.terkunci))
+    cari('#kaki button').disabled = s.terkunci
+    kanal.forEach(
+      (_, i) =>
+        (cari('[data-kaki="' + i + '"]').value = s.pose.kaki?.[i] ?? 90),
+    )
     cari('#durasi').value = s.pose.durasi
     cari('#ekspresi').innerHTML =
       '<option value="">Lanjutkan</option>' +
-      s.proyek.wajah.map((w) => `<option value="${aman(w.nama)}">${aman(w.nama)}</option>`).join('')
+      s.proyek.wajah
+        .map((w) => `<option value="${aman(w.nama)}">${aman(w.nama)}</option>`)
+        .join('')
     cari('#ekspresi').value = s.pose.wajah || ''
     cari('#modus').value = s.pose.modus || 'ulang'
     this.sudut(s.pose)
@@ -159,9 +194,14 @@ export class Panel {
   sudut(pose) {
     pose.sudut.forEach((sudut, i) => {
       const geser = cari('#geser-' + i)
-      geser.closest('.kendali-sendi').classList.toggle('aktif', i === this.studio.sendi)
+      geser
+        .closest('.kendali-sendi')
+        .classList.toggle('aktif', i === this.studio.sendi)
       geser.value = Math.round(sudut)
-      geser.style.setProperty('--isi', ((sudut - geser.min) * 100) / (geser.max - geser.min) + '%')
+      geser.style.setProperty(
+        '--isi',
+        ((sudut - geser.min) * 100) / (geser.max - geser.min) + '%',
+      )
       cari('#sudut-' + i).value = Math.round(sudut)
     })
   }

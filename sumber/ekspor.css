@@ -90,3 +90,72 @@ dialog.ekspor {
 .pusat button:hover {
   background: #e7f5f4;
 }
+#kaki {
+  margin-top: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--garis);
+  font-size: 13px;
+}
+#kaki summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #006f67;
+}
+#kaki p,
+.pin-sketsa p {
+  font-size: 12px;
+  color: #536878;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+#kaki > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+#kaki label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--garis);
+  padding: 7px;
+  border-radius: 6px;
+}
+#kaki input {
+  margin-left: auto;
+  color: #00786f;
+}
+#kaki button {
+  background: #e0f4f1;
+  color: #006e64;
+  width: 100%;
+  padding: 8px;
+  margin-top: 10px;
+  border-radius: 6px;
+}
+.pin-sketsa:not([hidden]) {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 8px;
+}
+.pin-sketsa label {
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 0;
+}
+.pin-sketsa input {
+  display: block;
+  border: 1px solid #d1dbe3;
+  border-radius: 6px;
+  width: 100%;
+  margin-top: 5px;
+  padding: 8px;
+  font: 13px monospace;
+}
+.pin-sketsa p {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.ekspor:has(.pin-sketsa:not([hidden])) textarea {
+  height: 34vh;
+}

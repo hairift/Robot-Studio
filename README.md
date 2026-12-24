@@ -14,16 +14,24 @@ Pilih satu paket di [rilis terbaru](https://github.com/hairift/Robot-Studio/rele
 
 | Sistem | Paket dan cara menjalankan |
 | --- | --- |
-| Windows x64 | [Robot-Studio.exe](https://github.com/hairift/Robot-Studio/releases/latest/download/Robot-Studio.exe) membuka aplikasi di peramban bawaan. [Arsip ZIP](https://github.com/hairift/Robot-Studio/releases/download/v1.0.0/Robot-Studio-v1.0.0-windows-x64.zip) juga menyertakan panduan. |
-| Debian dan Ubuntu | [Unduh paket Debian](https://github.com/hairift/Robot-Studio/releases/download/v1.0.0/robot-studio_1.0.0_all.deb), lalu jalankan perintah di bawah dari folder unduhan. |
+| Windows x64 | [Robot-Studio.exe](https://github.com/hairift/Robot-Studio/releases/latest/download/Robot-Studio.exe) membuka aplikasi di peramban bawaan. [Arsip ZIP](https://github.com/hairift/Robot-Studio/releases/download/v1.1.0/Robot-Studio-v1.1.0-windows-x64.zip) juga menyertakan panduan. |
+| Debian dan Ubuntu | [Unduh paket Debian](https://github.com/hairift/Robot-Studio/releases/download/v1.1.0/robot-studio_1.1.0_all.deb), lalu jalankan perintah di bawah dari folder unduhan. |
 | Windows, Linux dan macOS | Simpan [Robot-Studio.html](https://github.com/hairift/Robot-Studio/releases/latest/download/Robot-Studio.html) lalu buka berkas itu dengan Edge atau Chrome. Paket satu berkas ini juga dapat dipindahkan ke komputer lain. |
 
 ~~~sh
-sudo apt install ./robot-studio_1.0.0_all.deb
+sudo apt install ./robot-studio_1.1.0_all.deb
 robot-studio
 ~~~
 
 Peluncur Windows mengekstrak halaman ke folder lokal pengguna `%LOCALAPPDATA%\Robot Studio`. Peluncur belum ditandatangani secara digital. Cocokkan nilai SHA-256 dengan [daftar pemeriksaan rilis](https://github.com/hairift/Robot-Studio/releases/latest/download/SHA256SUMS.txt) menggunakan `Get-FileHash .\Robot-Studio.exe` atau `sha256sum Robot-Studio.html`.
+
+## Arduino dan robot berkaki
+
+[Unduh kedua contoh Arduino](https://github.com/hairift/Robot-Studio/releases/latest/download/Robot-Studio-Arduino.zip) atau buka [MrGreat.ino](arduino/MrGreat/MrGreat.ino) dan [DelapanServo.ino](arduino/DelapanServo/DelapanServo.ino) langsung di repositori.
+
+Pilih **Ekspor → Arduino .ino** untuk mengubah gerakan aktif menjadi sketsa lengkap dengan animasi OLED. Untuk robot berkaki, klik nama proyek, lalu **Pusat proyek → Uji 8 servo**. Buka **Delapan servo** pada panel pose dan sesuaikan setiap kanal. Ikuti [panduan Arduino](dokumentasi/arduino.md) untuk memilih papan dan memeriksa pin.
+
+![Ekspor sketsa Arduino untuk Mr Great](dokumentasi/arduino.png)
 
 ## Buat sapaan pertama
 
@@ -72,9 +80,11 @@ npm test
 npm run dev
 ~~~
 
-## Cakupan versi 1.0
+## Cakupan versi 1.1
 
-Mr Great memiliki tiga servo dan kaki tetap. Pustaka dan batas sudut mengikuti robot ini. Fitur berjalan dengan delapan servo, kendali dua sendi per kaki, serta varian kepala khusus Sesame tidak berlaku untuk rakitan ini. Impor proyek Sesame membutuhkan pemetaan dan pemeriksaan ulang. Simulasi menggunakan perkiraan massa, gesekan, dan bentuk tumbukan. Aplikasi belum mengirim perintah langsung ke perangkat. Uji pada perangkat fisik masih diperlukan.
+Model 3D, simulasi, batas sendi dan 47 gerakan bawaan mengikuti Mr Great. Untuk robot berkaki, tersedia delapan kanal terpisah per bingkai serta empat pilihan susunan pin. Studio belum menampilkan model 3D atau simulasi langkah robot berkaki. Gerak kepala dan tangan tidak otomatis menjadi pola berjalan.
+
+Studio menghasilkan sketsa yang diunggah secara terpisah melalui Arduino IDE. Simulasi memakai perkiraan massa, gesekan dan bentuk tumbukan. Uji fisik masih diperlukan untuk setiap rakitan.
 
 ## Keluarga Mr Great dan atribusi
 
@@ -82,6 +92,5 @@ Mr Great memiliki tiga servo dan kaki tetap. Pustaka dan batas sudut mengikuti r
 - [MrGreat-Robot-v1.1-main](https://github.com/hairift/MrGreat-Robot-v1.1-main) menyediakan data gerakan dan susunan pengendali servo.
 - [Robot-ML](https://github.com/hairift/Robot-ML) menjadi acuan rentang sendi dan arah rotasi.
 - [mrgreat-iot-minirobot-v1.0](https://github.com/hairift/mrgreat-iot-minirobot-v1.0) memuat versi awal perangkat tegar.
-- [Sesame Studio](https://github.com/dorianborian/sesame-studio) karya dorianborian menjadi rujukan alur kerja dan format pertukaran. Robot Studio menggunakan implementasi dan tampilan tersendiri.
 
 Hak cipta © 2026 Muhammad Arif Triyana. Baca [lisensi hak milik](LICENSE) serta [atribusi dan lisensi komponen lain](NOTICE).

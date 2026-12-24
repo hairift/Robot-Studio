@@ -1,4 +1,4 @@
-import { Penyimpan, proyekBaru } from './proyek.js'
+import { Penyimpan, proyekBaru, proyekKaki } from './proyek.js'
 import { robot } from './robot.js'
 
 export class RiwayatProyek {
@@ -44,7 +44,7 @@ export function pusatProyek(studio) {
   panel.className = 'ekspor pusat'
   panel.innerHTML = `<form method="dialog"><strong>Pusat proyek</strong><button>Tutup</button></form>
     <section><strong></strong><p></p></section>
-    <footer><button>Proyek kosong</button><button>Contoh sapaan</button><button>Buka berkas</button></footer>
+    <footer><button>Proyek kosong</button><button>Contoh sapaan</button><button>Uji 8 servo</button><button>Buka berkas</button></footer>
     <h3>Proyek terbaru</h3><div></div>`
   panel.querySelector('section strong').textContent = robot.nama
   panel.querySelector('p').textContent = robot.sendi
@@ -63,9 +63,13 @@ export function pusatProyek(studio) {
       studio.muat(proyek)
     }
   }
-  const [kosong, contoh, buka] = panel.querySelectorAll('footer button')
+  const [kosong, contoh, kaki, buka] = panel.querySelectorAll('footer button')
   kosong.onclick = () => muat(proyekKosong())
   contoh.onclick = () => muat(proyekBaru())
+  kaki.onclick = () => {
+    muat(proyekKaki())
+    if (!panel.open) document.querySelector('#kaki').open = true
+  }
   buka.onclick = () => {
     panel.close()
     studio.jalankan('buka')
