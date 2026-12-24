@@ -1,0 +1,353 @@
+#wajah {
+  --tepi-w: #d9e3ea;
+  --tinta-w: #1a3144;
+  --aksen-w: #00766e;
+  display: grid;
+  grid-template-columns: clamp(230px, 19vw, 310px) minmax(0, 1fr) clamp(
+      242px,
+      20vw,
+      315px
+    );
+  height: calc(100dvh - var(--tinggi-bilah, 64px));
+  background: #fff;
+  color: var(--tinta-w);
+  font-size: 13px;
+  overflow: auto;
+}
+#wajah[hidden],
+#wajah [hidden] {
+  display: none !important;
+}
+#wajah .koleksi,
+#wajah .rincian-w {
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  overflow: auto;
+}
+#wajah .koleksi {
+  border-right: 1px solid var(--tepi-w);
+}
+#wajah .rincian-w {
+  border-left: 1px solid var(--tepi-w);
+}
+#wajah .deret {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+#wajah .ruang {
+  flex: 1;
+}
+#wajah strong {
+  font-weight: 680;
+  letter-spacing: -0.03em;
+  font-size: 15px;
+}
+#wajah button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-weight: 550;
+  background: transparent;
+  color: #354f63;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 7px;
+  gap: 6px;
+  cursor: pointer;
+  min-width: 0;
+}
+#wajah button:hover {
+  background: #eef4f8;
+}
+#wajah button.dipilih {
+  color: var(--aksen-w);
+  border-color: #80cfc5;
+  background: #e1f6f1;
+}
+#wajah button.utama-w {
+  background: var(--aksen-w);
+  color: #fff;
+}
+#wajah button.utama-w:hover {
+  background: #00645b;
+}
+#wajah button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+#wajah .jumlah,
+#wajah .nomor {
+  font-size: 12px;
+  color: #50677a;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: #eef3f7;
+}
+#wajah [data-w='baru'],
+#wajah .satuan {
+  margin-left: auto;
+}
+#wajah [data-w='pasang'] {
+  width: 100%;
+  padding: 10px;
+}
+#wajah .telusuri,
+#wajah .kecepatan {
+  border: 1px solid var(--tepi-w);
+  border-radius: 7px;
+  padding: 8px 10px;
+  background: #f8fafc;
+  color: inherit;
+  font: inherit;
+  width: 100%;
+}
+#wajah .kecepatan {
+  padding: 5px;
+  width: 54px;
+}
+#wajah .kategori button {
+  font-size: 12px;
+  padding: 5px 7px;
+}
+#wajah .daftar-w,
+#wajah .bingkai-w {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  overflow: auto;
+  align-content: start;
+}
+#wajah .daftar-w {
+  flex: 1;
+  min-height: 120px;
+}
+#wajah .daftar-w button,
+#wajah .bingkai-w button {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  border: 1px solid var(--tepi-w);
+  padding: 5px;
+}
+#wajah .daftar-w span,
+#wajah .judul-w strong {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#wajah .daftar-w canvas,
+#wajah .bingkai-w canvas,
+#wajah .contoh canvas,
+#wajah .impor-w canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  image-rendering: pixelated;
+  border-radius: 4px;
+}
+#wajah .berkas-w button,
+#wajah .judul-w [data-w='impor'],
+#wajah .judul-w [data-w='ekspor'] {
+  border-color: var(--tepi-w);
+  font-size: 12px;
+}
+#wajah .berkas-w button {
+  flex: auto;
+}
+#wajah .meja {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #edf3f7;
+  overflow: auto;
+}
+#wajah .judul-w {
+  background: white;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--tepi-w);
+}
+#wajah .perkakas {
+  background: white;
+  box-shadow: 0 2px 6px #19324a10;
+  border-radius: 10px;
+  margin: 16px auto;
+  padding: 5px;
+  border: 1px solid var(--tepi-w);
+  justify-content: center;
+  gap: 2px;
+}
+#wajah .pemisah {
+  height: 20px;
+  width: 1px;
+  background: var(--tepi-w);
+  margin-inline: 3px;
+}
+#wajah .bidang-w {
+  flex: 1;
+  container-type: size;
+  min-height: 200px;
+  overflow: auto;
+  padding: 12px 4%;
+  display: flex;
+  flex-direction: column;
+}
+#wajah .kanvas-w {
+  position: relative;
+  flex: none;
+  width: calc(min(100%, 200cqh) * var(--skala-w, 1));
+  margin: auto;
+  box-shadow:
+    0 0 0 6px #26394c,
+    0 7px 16px #20406421;
+  border-radius: 1px;
+}
+#wajah .kanvas-w canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+  image-rendering: pixelated;
+}
+#wajah .kanvas-w i {
+  position: absolute;
+  border: 1px dashed #fff;
+  outline: 1px solid #168584;
+  pointer-events: none;
+}
+#wajah .kanvas-w.kisi:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, #fff2 1px, transparent 1px),
+    linear-gradient(to bottom, #fff2 1px, transparent 1px);
+  background-size: calc(100% / 128) calc(100% / 64);
+}
+#wajah .ukuran-w {
+  padding: 6px 4% 12px;
+  color: #435c71;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+#wajah .ukuran-w span {
+  margin-right: auto;
+}
+#wajah .animasi-w {
+  padding: 12px 16px;
+  border-top: 1px solid var(--tepi-w);
+  background: white;
+}
+#wajah .bingkai-w {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  padding-top: 8px;
+}
+#wajah .bingkai-w button {
+  max-width: 124px;
+}
+#wajah p {
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0;
+  color: #536a7d;
+}
+#wajah hr {
+  border: none;
+  border-top: 1px solid var(--tepi-w);
+  width: 100%;
+}
+#wajah input {
+  accent-color: var(--aksen-w);
+}
+#wajah .tubuh-w {
+  min-height: 155px;
+  flex: 1;
+  max-height: 265px;
+  border-radius: 7px;
+}
+#wajah .impor-w {
+  border: 1px solid var(--tepi-w);
+  box-shadow: 0 12px 44px #10203024;
+  border-radius: 12px;
+  width: min(90vw, 430px);
+  padding: 20px;
+  margin: auto;
+}
+#wajah .impor-w::backdrop {
+  background: #16243388;
+}
+#wajah .impor-w form {
+  display: grid;
+  gap: 14px;
+}
+#wajah .impor-w label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+@media (max-width: 1000px) {
+  #wajah {
+    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-rows: minmax(600px, 75dvh) auto;
+  }
+  #wajah .rincian-w {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    overflow: visible;
+    border-top: 1px solid var(--tepi-w);
+  }
+  #wajah .rincian-w hr {
+    display: none;
+  }
+  #wajah .tubuh-w {
+    grid-area: 1/2/4/3;
+    height: 100%;
+  }
+}
+@media (max-width: 700px) {
+  #wajah {
+    display: flex;
+    flex-direction: column;
+  }
+  #wajah .meja,
+  #wajah .koleksi,
+  #wajah .rincian-w {
+    flex: none;
+  }
+  #wajah .meja {
+    order: -1;
+  }
+  #wajah .perkakas {
+    margin: 8px;
+  }
+  #wajah .daftar-w {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-height: 270px;
+  }
+  #wajah .animasi-w {
+    padding: 8px;
+  }
+  #wajah .bingkai-w {
+    grid-template-columns: repeat(6, 70px);
+  }
+  #wajah .rincian-w {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  #wajah .rincian-w .kuas-w {
+    width: 100%;
+  }
+  #wajah .rincian-w p {
+    grid-column: 1/-1;
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "robot-studio",
+  "version": "1.0.0",
+  "description": "Penyunting gerak dan ekspresi koleksi robot",
+  "scripts": {
+    "test": "node --test pengujian/*.test.js",
+    "dev": "vite",
+    "build": "vite build",
+    "portabel": "npm run build && node alat/portabel.js",
+    "paket": "npm run portabel && python alat/paket.py",
+    "antarmuka": "node pengujian/antarmuka.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hairift/Robot-Studio.git"
+  },
+  "keywords": [],
+  "author": "Muhammad Arif Triyana",
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/hairift/Robot-Studio/issues"
+  },
+  "homepage": "https://github.com/hairift/Robot-Studio#readme",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "cannon-es": "^0.20.0",
+    "lucide": "^1.96.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "vite": "^7.3.8"
+  },
+  "type": "module"
+}

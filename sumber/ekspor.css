@@ -1,0 +1,92 @@
+dialog.ekspor {
+  background: #fff;
+  color: #152839;
+  width: min(660px, 92vw);
+  padding: 22px;
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 20px 90px #0a173b44;
+}
+.ekspor::backdrop {
+  background: #10253877;
+}
+.ekspor :is(form, footer) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 18px;
+}
+.ekspor :is(select, textarea, button) {
+  border: 1px solid #d1dbe3;
+  border-radius: 7px;
+  padding: 9px 12px;
+  background: white;
+  font-size: 14px;
+  color: #132632;
+}
+.ekspor select,
+.ekspor textarea {
+  margin: 14px 0;
+  display: block;
+  width: 100%;
+}
+.ekspor textarea {
+  height: 45vh;
+  font:
+    13px/1.55 Consolas,
+    monospace;
+  background: #102333;
+  color: #c0f2ed;
+  white-space: pre;
+}
+.ekspor footer button:last-child {
+  background: #007c72;
+  color: white;
+}
+.pusat section {
+  padding: 18px;
+  margin: 20px 0;
+  background: #e2f7f4;
+  border-radius: 10px;
+  color: #005e59;
+}
+.pusat section strong {
+  font-size: 20px;
+}
+.pusat p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.pusat footer {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.pusat h3 {
+  margin: 24px 0 10px;
+  font-size: 14px;
+}
+.pusat article {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid #dae3ea;
+  padding: 8px 0;
+}
+.pusat article button:first-child {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  border: 0;
+  color: #007c72;
+}
+.pusat article small,
+.pusat div {
+  color: #52677b;
+  font-size: 13px;
+}
+.pusat button:hover {
+  background: #e7f5f4;
+}

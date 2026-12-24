@@ -1,0 +1,185 @@
+.ruang-model {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    #f8fcff 0%,
+    #e5eff6 66%,
+    #d9e5ef 100%
+  );
+  color: #254052;
+  container-type: size;
+}
+.ruang-model .kanvas-model,
+.ruang-model .busur-model {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.ruang-model .kanvas-model:active {
+  cursor: grabbing;
+}
+.ruang-model .busur-model {
+  inset: auto;
+  pointer-events: none;
+  width: 150px;
+  height: 150px;
+  transform: translate(-50%, -50%);
+}
+.nama-model,
+.alat-model,
+.petunjuk-model,
+.sudut-model,
+.pilihan-model,
+.pesan-model {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+}
+.ruang-model [hidden] {
+  display: none !important;
+}
+.nama-model {
+  top: 21px;
+  left: 20px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.nama-model svg {
+  color: #007f75;
+}
+.alat-model,
+.pilihan-model {
+  right: 16px;
+  padding: 3px;
+  border: 1px solid #cbd7e0;
+  border-radius: 10px;
+  background: #ffffffed;
+  box-shadow: 0 2px 6px #1a364211;
+  gap: 2px;
+  z-index: 1;
+}
+.simulasi-model {
+  top: 14px;
+}
+.kamera-model {
+  top: 50%;
+  transform: translateY(-50%);
+  flex-direction: column;
+}
+.ruang-model .alat-model button,
+.ruang-model .pilihan-model button {
+  background: none;
+  color: #2d465a;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px;
+  gap: 6px;
+  font: inherit;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.ruang-model .alat-model button:hover,
+.ruang-model .pilihan-model button:hover {
+  color: #006656;
+  background: #def6f2;
+}
+.ruang-model .alat-model button[aria-pressed='true'] {
+  color: white;
+  background: #007b70;
+}
+.pilihan-model {
+  right: 63px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+  width: 215px;
+  max-width: calc(100% - 75px);
+  max-height: 95%;
+  overflow: auto;
+}
+.pilihan-model label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.pilihan-model select,
+.pilihan-model input[type='color'] {
+  margin-left: auto;
+  max-width: 60%;
+  font: inherit;
+  border: 1px solid #ccd8e3;
+  border-radius: 5px;
+  padding: 3px;
+}
+.petunjuk-model,
+.pesan-model {
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 11px;
+  color: #395566;
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.pesan-model {
+  bottom: 50%;
+  font-size: 13px;
+  white-space: normal;
+  text-align: center;
+}
+.sudut-model {
+  pointer-events: none;
+  transform: translateX(-50%);
+  background: #112939;
+  color: white;
+  border-radius: 6px;
+  white-space: nowrap;
+  padding: 5px 9px;
+  font-weight: 600;
+}
+@container (height < 370px) or (width < 420px) {
+  .petunjuk-model {
+    display: none;
+  }
+  .kamera-model {
+    right: 7px;
+    top: 52px;
+    transform: none;
+    max-height: calc(100% - 58px);
+    overflow: auto;
+  }
+  .simulasi-model {
+    top: 6px;
+    right: 7px;
+  }
+  .nama-model {
+    left: 10px;
+    top: 15px;
+    font-size: 12px;
+  }
+  .ruang-model .alat-model button {
+    padding: 5px;
+  }
+}
+@media (max-width: 1000px) {
+  .petunjuk-model {
+    display: none;
+  }
+  .kamera-model {
+    max-height: calc(100% - 108px);
+    overflow: auto;
+  }
+}
